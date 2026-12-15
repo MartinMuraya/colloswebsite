@@ -15,7 +15,7 @@ export default function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
   const [showNotifications, setShowNotifications] = useState(false);
-  const [notifications, setNotifications] = useState<{id: number, text: string}[]>([
+  const [notifications, setNotifications] = useState<{ id: number, text: string }[]>([
     { id: 1, text: 'Welcome back! Checkout our new features. 🚀' }
   ]);
   const dispatch = useDispatch();
@@ -108,7 +108,7 @@ export default function PublicLayout() {
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-500/20">
                 <Zap className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-xl text-gray-900 dark:text-white tracking-tight">Rada bro..mali ni yako!!usiwe na wasiswasi.</span>
+              <span className="font-bold text-xl text-gray-900 dark:text-white tracking-tight">Domestic Electricals Work Ltd.</span>
             </Link>
 
             {/* Desktop Navigation - Center */}
@@ -133,18 +133,18 @@ export default function PublicLayout() {
                         </div>
                         <div className="flex flex-col">
                           {item.name === 'Products' && productCategories?.data?.slice(0, 6).map((cat: any) => (
-                            <Link 
-                              key={cat.id} 
+                            <Link
+                              key={cat.id}
                               to={`/products?category=${cat.slug}`}
                               className="px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-blue-600 transition-colors"
                             >
                               {cat.name}
                             </Link>
                           ))}
-                          
+
                           {item.name === 'Services' && serviceCategories?.data?.slice(0, 6).map((cat: any) => (
-                            <Link 
-                              key={cat.id} 
+                            <Link
+                              key={cat.id}
                               to={`/services?category=${cat.slug}`}
                               className="px-3 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 hover:text-blue-600 transition-colors"
                             >
@@ -192,7 +192,7 @@ export default function PublicLayout() {
 
                   <AnimatePresence>
                     {showNotifications && (
-                      <motion.div 
+                      <motion.div
                         initial={{ opacity: 0, y: 10, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 10, scale: 0.95 }}
@@ -209,7 +209,7 @@ export default function PublicLayout() {
                             notifications.map(notif => (
                               <div key={notif.id} className="p-3 mb-2 rounded-lg bg-blue-50/50 dark:bg-blue-900/10 border border-blue-100/50 dark:border-blue-900/30 flex justify-between items-start gap-3 relative group">
                                 <p className="text-sm text-gray-700 dark:text-gray-300 pr-4">{notif.text}</p>
-                                <button 
+                                <button
                                   onClick={() => setNotifications(notifications.filter(n => n.id !== notif.id))}
                                   className="absolute top-2 right-2 p-1 rounded-md text-gray-400 hover:text-gray-900 hover:bg-gray-200 dark:hover:bg-gray-700 dark:hover:text-white transition-colors opacity-0 group-hover:opacity-100"
                                 >
@@ -254,7 +254,7 @@ export default function PublicLayout() {
                           </span>
                         )}
                       </button>
-                      
+
                       {/* Enhanced Profile Dropdown */}
                       <AnimatePresence>
                         {isProfileOpen && (
@@ -270,21 +270,21 @@ export default function PublicLayout() {
                                 <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user.email}</p>
                               </div>
                               <div className="p-2 space-y-1">
-                                <Link 
+                                <Link
                                   to={user?.role_names?.some((r: string) => ['Super Admin', 'Admin', 'Staff'].includes(r)) ? '/dashboard' : '/customer-dashboard'}
                                   onClick={() => setIsProfileOpen(false)}
                                   className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-gray-700 dark:hover:text-blue-400 rounded-lg transition-colors"
                                 >
                                   <LayoutDashboard className="w-4 h-4" /> Dashboard
                                 </Link>
-                                <Link 
+                                <Link
                                   to="/customer-dashboard?tab=orders"
                                   onClick={() => setIsProfileOpen(false)}
                                   className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-gray-700 dark:hover:text-blue-400 rounded-lg transition-colors"
                                 >
                                   <ShoppingBag className="w-4 h-4" /> My Orders
                                 </Link>
-                                <Link 
+                                <Link
                                   to="/customer-dashboard?tab=settings"
                                   onClick={() => setIsProfileOpen(false)}
                                   className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-gray-700 dark:hover:text-blue-400 rounded-lg transition-colors"
@@ -373,145 +373,145 @@ export default function PublicLayout() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="fixed inset-0 top-[73px] bg-black/20 dark:bg-black/50 backdrop-blur-sm z-40 md:hidden"
               />
-              
+
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 className="absolute top-[100%] left-0 w-full z-50 md:hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden shadow-xl"
               >
-              <div className="px-4 py-4 space-y-2">
-                {user && (
-                  <Link
-                    to={user?.role_names?.some((r: string) => ['Super Admin', 'Admin', 'Staff'].includes(r)) ? '/dashboard' : '/customer-dashboard'}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block w-full text-center px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl mb-4"
-                  >
-                    Go to Dashboard
-                  </Link>
-                )}
-                {navigation.map((item) => (
-                  <div key={item.name} className="space-y-1">
-                    <div 
-                      onClick={(e) => {
-                        if (item.name === 'Products' || item.name === 'Services') {
-                          e.preventDefault();
-                          setExpandedMobile(expandedMobile === item.name ? null : item.name);
-                        }
-                      }}
-                      className={`flex justify-between items-center px-4 py-3 rounded-xl transition-colors cursor-pointer ${isActive(item.href)
-                      ? 'bg-blue-50 dark:bg-blue-900/20'
-                      : 'hover:bg-gray-50 dark:hover:bg-gray-800'
-                      }`}>
-                      {item.name === 'Products' || item.name === 'Services' ? (
-                        <span className={`text-base font-semibold flex-1 ${isActive(item.href) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-300'}`}>
-                          {item.name}
-                        </span>
-                      ) : (
-                        <Link
-                          to={item.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={`text-base font-semibold flex-1 ${isActive(item.href) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-300'}`}
-                        >
-                          {item.name}
-                        </Link>
-                      )}
-                      {(item.name === 'Products' || item.name === 'Services') && (
-                        <button 
-                          className="p-1 rounded-md text-gray-500 pointer-events-none"
-                        >
-                          <ChevronDown className={`w-5 h-5 transition-transform ${expandedMobile === item.name ? 'rotate-180' : ''}`} />
-                        </button>
-                      )}
-                    </div>
-                    
-                    <AnimatePresence>
-                      {expandedMobile === item.name && (item.name === 'Products' || item.name === 'Services') && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pl-4 space-y-1 border-l-2 border-gray-100 dark:border-gray-800 ml-4 mb-2">
-                            {item.name === 'Products' && (
-                              <>
-                                <Link
-                                  to="/products"
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="block px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                                >
-                                  View All Products &rarr;
-                                </Link>
-                                {productCategories?.data?.slice(0, 4).map((cat: any) => (
-                                  <Link
-                                    key={cat.id}
-                                    to={`/products?category=${cat.slug}`}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="block px-4 py-2 rounded-xl text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-blue-600 transition-colors"
-                                  >
-                                    {cat.name}
-                                  </Link>
-                                ))}
-                              </>
-                            )}
-                            {item.name === 'Services' && (
-                              <>
-                                <Link
-                                  to="/services"
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="block px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                                >
-                                  View All Services &rarr;
-                                </Link>
-                                {serviceCategories?.data?.slice(0, 4).map((cat: any) => (
-                                  <Link
-                                    key={cat.id}
-                                    to={`/services?category=${cat.slug}`}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="block px-4 py-2 rounded-xl text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-blue-600 transition-colors"
-                                  >
-                                    {cat.name}
-                                  </Link>
-                                ))}
-                              </>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ))}
-
-                <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
-                  {user ? (
-                    <button
-                      onClick={handleLogout}
-                      className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-red-600 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/20 transition-colors"
+                <div className="px-4 py-4 space-y-2">
+                  {user && (
+                    <Link
+                      to={user?.role_names?.some((r: string) => ['Super Admin', 'Admin', 'Staff'].includes(r)) ? '/dashboard' : '/customer-dashboard'}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block w-full text-center px-4 py-2.5 bg-blue-600 text-white font-semibold rounded-xl mb-4"
                     >
-                      Log Out
-                    </button>
-                  ) : (
-                    <>
-                      <Link
-                        to="/login"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                      >
-                        Log In
-                      </Link>
-                      <Link
-                        to="/register"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20"
-                      >
-                        Sign Up
-                      </Link>
-                    </>
+                      Go to Dashboard
+                    </Link>
                   )}
+                  {navigation.map((item) => (
+                    <div key={item.name} className="space-y-1">
+                      <div
+                        onClick={(e) => {
+                          if (item.name === 'Products' || item.name === 'Services') {
+                            e.preventDefault();
+                            setExpandedMobile(expandedMobile === item.name ? null : item.name);
+                          }
+                        }}
+                        className={`flex justify-between items-center px-4 py-3 rounded-xl transition-colors cursor-pointer ${isActive(item.href)
+                          ? 'bg-blue-50 dark:bg-blue-900/20'
+                          : 'hover:bg-gray-50 dark:hover:bg-gray-800'
+                          }`}>
+                        {item.name === 'Products' || item.name === 'Services' ? (
+                          <span className={`text-base font-semibold flex-1 ${isActive(item.href) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-300'}`}>
+                            {item.name}
+                          </span>
+                        ) : (
+                          <Link
+                            to={item.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className={`text-base font-semibold flex-1 ${isActive(item.href) ? 'text-blue-600 dark:text-blue-400' : 'text-gray-600 dark:text-gray-300'}`}
+                          >
+                            {item.name}
+                          </Link>
+                        )}
+                        {(item.name === 'Products' || item.name === 'Services') && (
+                          <button
+                            className="p-1 rounded-md text-gray-500 pointer-events-none"
+                          >
+                            <ChevronDown className={`w-5 h-5 transition-transform ${expandedMobile === item.name ? 'rotate-180' : ''}`} />
+                          </button>
+                        )}
+                      </div>
+
+                      <AnimatePresence>
+                        {expandedMobile === item.name && (item.name === 'Products' || item.name === 'Services') && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pl-4 space-y-1 border-l-2 border-gray-100 dark:border-gray-800 ml-4 mb-2">
+                              {item.name === 'Products' && (
+                                <>
+                                  <Link
+                                    to="/products"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                                  >
+                                    View All Products &rarr;
+                                  </Link>
+                                  {productCategories?.data?.slice(0, 4).map((cat: any) => (
+                                    <Link
+                                      key={cat.id}
+                                      to={`/products?category=${cat.slug}`}
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                      className="block px-4 py-2 rounded-xl text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-blue-600 transition-colors"
+                                    >
+                                      {cat.name}
+                                    </Link>
+                                  ))}
+                                </>
+                              )}
+                              {item.name === 'Services' && (
+                                <>
+                                  <Link
+                                    to="/services"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="block px-4 py-2 rounded-xl text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                                  >
+                                    View All Services &rarr;
+                                  </Link>
+                                  {serviceCategories?.data?.slice(0, 4).map((cat: any) => (
+                                    <Link
+                                      key={cat.id}
+                                      to={`/services?category=${cat.slug}`}
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                      className="block px-4 py-2 rounded-xl text-sm font-medium text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-blue-600 transition-colors"
+                                    >
+                                      {cat.name}
+                                    </Link>
+                                  ))}
+                                </>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ))}
+
+                  <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+                    {user ? (
+                      <button
+                        onClick={handleLogout}
+                        className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-red-600 bg-red-50 dark:bg-red-900/10 hover:bg-red-100 dark:hover:bg-red-900/20 transition-colors"
+                      >
+                        Log Out
+                      </button>
+                    ) : (
+                      <>
+                        <Link
+                          to="/login"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                        >
+                          Log In
+                        </Link>
+                        <Link
+                          to="/register"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block w-full text-center px-4 py-3 rounded-xl text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20"
+                        >
+                          Sign Up
+                        </Link>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
             </>
           )}
         </AnimatePresence>
